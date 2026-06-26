@@ -81,6 +81,16 @@ app.MapGet("/api/visitor/download", (ILoggerFactory loggerFactory) =>
     return Results.Ok(visitors);
 });
 
+// POST /api/visitor/register - Register a new visitor on WebCloud
+app.MapPost("/api/visitor/register", (CloudVisitorDto newVisitor, ILoggerFactory loggerFactory) =>
+{
+    var logger = loggerFactory.CreateLogger("WebCloud");
+    logger.LogInformation("WebCloud: Registering new visitor {Name} with CardNo {CardNo}", newVisitor.VisitorName, newVisitor.CardNo);
+    newVisitor.VisitorId = "visitor-" + Guid.NewGuid().ToString().Substring(0, 8);
+    visitors.Add(newVisitor);
+    return Results.Ok(new { success = true, visitor = newVisitor });
+});
+
 // POST /api/visitor/arrived - Check-in notification
 app.MapPost("/api/visitor/arrived", (VisitorArrivedPayload payload, ILoggerFactory loggerFactory) =>
 {
@@ -205,8 +215,11 @@ app.MapGet("/api/sync/pull", (string since, ILoggerFactory loggerFactory) =>
     return Results.Ok(updates);
 });
 
+app.UseStaticFiles();
+
 // Basic root route
 app.MapGet("/", () => "Vault WebCloud Mock API is running on port 5200.");
+app.MapFallbackToFile("index.html");
 
 app.Run();
 

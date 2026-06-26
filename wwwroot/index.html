@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault Community Portal</title>
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Brand / Logo -->
+            <div class="brand">
+                <div class="logo-badge">
+                    <svg viewBox="0 0 100 100" class="logo-svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="6"/>
+                        <path d="M25 65 L50 35 L75 65 Z" fill="white"/>
+                    </svg>
+                </div>
+                <span class="brand-text">VAULT</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-tab="dashboard">Dashboard</a>
+                
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-tab="property">Property Management <span class="arrow">▼</span></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-tab="my-unit">My Unit Details</a>
+                        <a href="#" data-tab="tenant-reg">Tenant Registration</a>
+                        <a href="#" data-tab="vms-desk-settings">VMS Desk Settings</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-tab="management">Management Tool <span class="arrow">▼</span></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-tab="facility-booking">Facility Booking</a>
+                        <a href="#" data-tab="announcements">Announcements</a>
+                        <a href="#" data-tab="feedback">Submit Feedback</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-tab="billing">E-Billing <span class="arrow">▼</span></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-tab="maintenance-fee">Maintenance Fee</a>
+                        <a href="#" data-tab="water-bill">Water Bill</a>
+                        <a href="#" data-tab="payment-history">Payment History</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-tab="defects">Defect Management <span class="arrow">▼</span></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-tab="report-defect">Report Defect</a>
+                        <a href="#" data-tab="defect-history">Ticket History</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-tab="admin">Administration <span class="arrow">▼</span></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-tab="system-settings">System Settings</a>
+                        <a href="#" data-tab="user-profile">User Profile</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- User Status area -->
+            <div class="user-area">
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Host - Apt 12A</span>
+                </div>
+                <div class="avatar">JD</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-section active">
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <h1>Welcome Back, John! 👋</h1>
+                    <p>Manage your apartment unit, pre-register visitors, and check billing history in one place.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="stat-value" id="stat-active-visitors">2</div>
+                    <div class="stat-label">Active Visitors Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <div class="stat-value">Apt 12A</div>
+                    <div class="stat-label">Unit Code / Location</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-orange">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Pending Defect Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-red">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div class="stat-value">$120.00</div>
+                    <div class="stat-label">Outstanding Balance</div>
+                </div>
+            </div>
+
+            <!-- Visitor Pre-registration Panel -->
+            <div class="dashboard-details">
+                <div class="content-panel">
+                    <div class="panel-header">
+                        <h2>Quick Pre-Register Visitor</h2>
+                        <p>Generate card access for your visitors in advance.</p>
+                    </div>
+                    <form id="pre-reg-form" class="grid-form">
+                        <div class="form-group col-6">
+                            <label for="reg-visitor-name">Visitor Name *</label>
+                            <input type="text" id="reg-visitor-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="reg-ic-no">IC / Passport No *</label>
+                            <input type="text" id="reg-ic-no" placeholder="e.g. 910101-14-1234" required>
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="reg-card-no">Assigned Card No *</label>
+                            <input type="text" id="reg-card-no" placeholder="e.g. 99101" required>
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="reg-vehicle-no">Vehicle Plate No</label>
+                            <input type="text" id="reg-vehicle-no" placeholder="e.g. WQ1234">
+                        </div>
+                        <div class="form-group col-4">
+                            <label for="reg-purpose">Purpose of Visit</label>
+                            <select id="reg-purpose">
+                                <option value="Personal">Personal Visit</option>
+                                <option value="Delivery">Delivery / Courier</option>
+                                <option value="Contractor">Maintenance / Contractor</option>
+                                <option value="Business">Business</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="reg-date-from">Visiting Date From *</label>
+                            <input type="datetime-local" id="reg-date-from" required>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="reg-date-to">Visiting Date To *</label>
+                            <input type="datetime-local" id="reg-date-to" required>
+                        </div>
+                        <div class="form-actions col-12">
+                            <button type="submit" class="btn btn-primary">Pre-Register Visitor</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. VMS DESK SETTINGS VIEW -->
+        <section id="vms-desk-settings-view" class="view-section">
+            <div class="form-container">
+                <div class="content-panel">
+                    <form id="vms-desk-settings-form" class="settings-form">
+                        
+                        <!-- Top details -->
+                        <div class="form-grid-2col">
+                            <div class="form-group">
+                                <label for="company-name">Company Name:</label>
+                                <input type="text" id="company-name" placeholder="Company / Apartment Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="position">Position:</label>
+                                <input type="text" id="position" placeholder="e.g. Owner, Tenant">
+                            </div>
+                            <div class="form-group">
+                                <label for="mobile-no">Mobile No:</label>
+                                <input type="text" id="mobile-no" placeholder="e.g. +60123456789">
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">Nationality: <span class="required">*</span></label>
+                                <div class="select-wrapper">
+                                    <select id="nationality" required>
+                                        <option value="Malaysia" selected>Malaysia</option>
+                                        <option value="Singapore">Singapore</option>
+                                        <option value="Indonesia">Indonesia</option>
+                                        <option value="China">China</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inner Box: VMS Desk Setting -->
+                        <div class="settings-box">
+                            <h3 class="box-title">VMS Desk Setting</h3>
+                            <div class="box-content">
+                                <!-- Checkbox 1 -->
+                                <div class="checkbox-row">
+                                    <span class="row-label">Enable VMS Desk:</span>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="enable-vms-desk" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="label-text">Yes</span>
+                                    </label>
+                                </div>
+
+                                <!-- Checkbox 2 -->
+                                <div class="checkbox-row">
+                                    <span class="row-label">Hide Sensitive Info:</span>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="hide-sensitive-info" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="label-text">Yes</span>
+                                    </label>
+                                </div>
+
+                                <!-- Credentials -->
+                                <div class="form-group-row">
+                                    <label for="settings-email" class="row-label">Email:</label>
+                                    <input type="email" id="settings-email" value="testguard@gmail.com" class="row-input">
+                                </div>
+
+                                <div class="form-group-row">
+                                    <label for="settings-password" class="row-label">Password:</label>
+                                    <input type="password" id="settings-password" value="password123" class="row-input">
+                                </div>
+
+                                <div class="form-group-row">
+                                    <label for="settings-confirm-password" class="row-label">Confirm Password:</label>
+                                    <div class="input-with-icon">
+                                        <input type="password" id="settings-confirm-password" value="password123" class="row-input">
+                                        <button type="button" class="eye-btn" onclick="togglePasswordVisibility('settings-confirm-password')">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions-settings">
+                            <button type="submit" class="btn btn-save" id="btn-save-settings">Save</button>
+                            <button type="button" class="btn btn-back" id="btn-back-settings">Back</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FALLBACK VIEW (FOR MOCK DEMO PAGES) -->
+        <section id="fallback-view" class="view-section">
+            <div class="content-panel text-center pad-lg">
+                <div class="fallback-icon">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </div>
+                <h2 id="fallback-title">Page Under Construction</h2>
+                <p id="fallback-description">This feature will be connected to the VmsCloud database once fully integrated.</p>
+                <button class="btn btn-primary" onclick="switchToTab('dashboard')">Return to Dashboard</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Vault Security Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
